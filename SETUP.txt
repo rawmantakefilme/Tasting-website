@@ -1,0 +1,12 @@
+BOOKING + ADMIN SETUP
+
+1. Create a Google Sheet at https://sheets.new.
+2. Open Extensions > Apps Script. Paste the contents of apps-script.gs and Save.
+3. In Apps Script, choose Deploy > New deployment > Web app. Set Execute as: Me and Who has access: Anyone. Deploy and approve permissions.
+4. Copy the Web app URL. In index.html, replace PASTE_YOUR_APPS_SCRIPT_URL_HERE assigned to SHEET_URL. In admin.html, replace PASTE_YOUR_APPS_SCRIPT_URL_HERE assigned to API_URL. Use the same URL in both places.
+5. Upload the complete website folder to your hosting provider. Open https://YOUR-DOMAIN/admin.html (or click Admin Login in the footer).
+6. Admin sign-in email: rawmantakefilme@gmail.com. The password is configured privately in apps-script.gs.
+
+Every enquiry submitted through the website booking form is saved to the Google Sheet. The admin page displays the requested event date, event, service, contact details, venue, notes and enquiry timestamp. You can filter by event date/status, search, update status and export CSV.
+
+IMPORTANT: Until you deploy Apps Script and paste its Web App URL into BOTH HTML files, the booking form will not save enquiries to the Sheet and the admin dashboard cannot load bookings. Keep apps-script.gs private. Do not publish the admin password in HTML or GitHub. For stronger production security, use a proper authenticated backend rather than a shared Apps Script secret.
