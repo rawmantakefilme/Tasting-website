@@ -1,12 +1,34 @@
-BOOKING + ADMIN SETUP
+RAW MAN TAKE FILMS — ADMIN SETUP
 
-1. Create a Google Sheet at https://sheets.new.
-2. Open Extensions > Apps Script. Paste the contents of apps-script.gs and Save.
-3. In Apps Script, choose Deploy > New deployment > Web app. Set Execute as: Me and Who has access: Anyone. Deploy and approve permissions.
-4. Copy the Web app URL. In index.html, replace PASTE_YOUR_APPS_SCRIPT_URL_HERE assigned to SHEET_URL. In admin.html, replace PASTE_YOUR_APPS_SCRIPT_URL_HERE assigned to API_URL. Use the same URL in both places.
-5. Upload the complete website folder to your hosting provider. Open https://YOUR-DOMAIN/admin.html (or click Admin Login in the footer).
-6. Admin sign-in email: rawmantakefilme@gmail.com. The password is configured privately in apps-script.gs.
+FILES
+- admin.html: Admin login and bookings dashboard.
+- apps-script.gs: Google Apps Script backend for the Google Sheet.
 
-Every enquiry submitted through the website booking form is saved to the Google Sheet. The admin page displays the requested event date, event, service, contact details, venue, notes and enquiry timestamp. You can filter by event date/status, search, update status and export CSV.
+IMPORTANT
+The admin page cannot connect until you deploy the Apps Script and paste its Web App URL into admin.html.
+This package does not include your public website booking form because that source file was not uploaded.
 
-IMPORTANT: Until you deploy Apps Script and paste its Web App URL into BOTH HTML files, the booking form will not save enquiries to the Sheet and the admin dashboard cannot load bookings. Keep apps-script.gs private. Do not publish the admin password in HTML or GitHub. For stronger production security, use a proper authenticated backend rather than a shared Apps Script secret.
+1) Create/open a Google Sheet for bookings.
+2) Open Extensions > Apps Script.
+3) Replace the editor contents with apps-script.gs.
+4) Set ADMIN_EMAIL and SECRET in the script to your chosen admin email and a NEW strong password.
+5) Save. Run sh_ once from the Apps Script editor and approve permissions (it creates the Bookings tab).
+6) Deploy > New deployment > Web app.
+   Execute as: Me
+   Who has access: Anyone (the public booking form needs to submit enquiries; admin data still requires the email + secret check in doGet).
+7) Deploy and copy the Web app URL ending in /exec.
+8) Open admin.html and replace:
+   PASTE_YOUR_APPS_SCRIPT_URL_HERE
+   with the copied /exec URL. Keep the quotes.
+9) Upload admin.html to your GitHub Pages site in the intended admin folder/path.
+10) Test with the email and NEW password configured in apps-script.gs.
+
+BOOKING FORM CONNECTION
+The public website booking form must POST JSON to the same /exec URL with fields:
+name, phone, event, service, date, venue, notes.
+Use Content-Type: text/plain;charset=utf-8 to avoid a browser CORS preflight. The provided doPost appends these fields to the Bookings sheet.
+
+SECURITY
+- Do not use a password previously posted in chat or embedded in public HTML.
+- Change SECRET to a new long random password before deployment.
+- This is a lightweight Apps Script setup. For stronger security, use a proper authenticated backend (e.g. Firebase Auth) rather than a shared secret sent in a URL query.

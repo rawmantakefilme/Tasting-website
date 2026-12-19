@@ -25,10 +25,10 @@ function doGet(e) {
   const s = sh_();
   if (p.action === 'status') {
     const r = Number(p.row);
-    if (r >= 2 && r <= s.getLastRow()) s.getRange(r, 9).setValue(clean_(p.value));
+    if (r >= 2 && r <= s.getLastRow() && ['New','Contacted','Confirmed','Lost'].includes(p.value)) s.getRange(r, 9).setValue(p.value);
     return out({ok: true});
   }
   const v = s.getDataRange().getValues().slice(1);
   return out({rows: v.map((r, i) => ({row: i + 2, received: r[0], name: r[1], phone: r[2], event: r[3],
-    service: r[4], date: String(r[5]), venue: r[6], notes: r[7], status: r[8] || 'New'})).reverse()});
+    service: r[4], date: r[5] instanceof Date ? Utilities.formatDate(r[5], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[5] || '').slice(0, 10), venue: r[6], notes: r[7], status: r[8] || 'New'})).reverse()});
 }
